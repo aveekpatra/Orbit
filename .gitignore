@@ -1,0 +1,4 @@
+build/
+Orbit.xcodeproj/
+dist/
+.DS_Store
