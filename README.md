@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Launchpad is back. I missed it too.</b><br>
-  A full-screen grid of your apps with pages, folders and search, for macOS 26 and later.<br>
+  A full-screen grid of your apps with pages, folders and search, for macOS Tahoe and later.<br>
   Free and open source.<br><br>
   <a href="https://aveekpatra.github.io/Orbit/"><b>aveekpatra.github.io/Orbit</b></a>
 </p>
@@ -15,11 +15,11 @@
   <img src="docs/images/hero.jpg" alt="Orbit open over the desktop: a full-screen grid of apps with a search field at the top and page dots at the bottom.">
 </p>
 
-macOS 26 replaced Launchpad with a list inside Spotlight. You can search it, but you can't arrange it. Orbit brings the grid back, with your apps in pages and folders where you put them. The F4 key, the pinch, the Dock icon and Spotlight's Apps view all open Orbit now.
+Apple removed Launchpad in macOS Tahoe. What replaced it is the Apps view inside Spotlight. You can search it, but you can't arrange it, and there are no folders. The free alternatives I tried felt unfinished, and the polished ones cost money. Orbit is the polished one, for free. Your apps sit in pages and folders where you put them, and the F4 key, the pinch, the Dock icon and Spotlight's Apps view all open Orbit.
 
 ## Install
 
-You need macOS 26 or later, on Apple silicon or Intel. Open Terminal and paste this:
+You need macOS Tahoe (26) or later, on Apple silicon or Intel. Open Terminal and paste this:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/aveekpatra/Orbit/main/install.sh | sh
@@ -35,7 +35,7 @@ Then press Control-Option-Space, pinch with four fingers, or click Orbit in the 
 
 ## Why another Launchpad?
 
-I tried the open-source ones first. They were buggy, and none of them felt smooth. So I wrote my own and fussed over the small stuff.
+Launchpad was the easy way to find an app without remembering its name, and macOS Tahoe took it away. Apple's Apps view is a list, not a launcher. The free replacements I tried were choppy, slow to open and didn't look like they belonged on a Mac. The good ones are paid. So I wrote my own and fussed over the small stuff.
 
 - **Native.** Swift, AppKit and SwiftUI, no Electron. The download is 2.6 MB and runs on Apple silicon and Intel. Orbit keeps the grid ready in the background, so it appears the moment you press the key.
 - **It follows your fingers.** Pages track the trackpad one to one, stretch a little at the ends and settle on a spring, at up to 120 frames a second on ProMotion screens. Put your fingers down halfway through a turn and the page stops right there.
@@ -160,7 +160,7 @@ Orbit took the place of Apps in your Dock. Drag Apps back from /System/Applicati
 
 ## Build from source
 
-You need macOS 26, Xcode 26 or later, and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+You need macOS Tahoe, Xcode 26 or later, and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
 ```bash
 git clone https://github.com/aveekpatra/Orbit.git && cd Orbit && scripts/install.sh
