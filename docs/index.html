@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbit: Launchpad for macOS 26</title>
-<meta name="description" content="Orbit is a free, open-source, native Launchpad for macOS 26 and later: a full-screen grid of your apps with pages, folders and search.">
-<meta property="og:title" content="Orbit: Launchpad is back.">
-<meta property="og:description" content="A free, native, full-screen grid of your apps with pages, folders and search. Open source.">
+<meta name="description" content="Orbit brings Launchpad back on macOS 26: a full-screen grid of your apps with pages, folders and search. Free and open source.">
+<meta property="og:title" content="Orbit: Launchpad is back">
+<meta property="og:description" content="macOS 26 took Launchpad away. Orbit brings the grid back. Free and open source.">
 <meta property="og:image" content="https://aveekpatra.github.io/Orbit/images/hero.jpg">
 <meta property="og:url" content="https://aveekpatra.github.io/Orbit/">
 <meta name="twitter:card" content="summary_large_image">
+<script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("motion");</script>
 <link rel="icon" type="image/png" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +26,7 @@
     --blue: #0099ff;
     --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
     --serif: "Instrument Serif", "New York", Georgia, serif;
+    --ease: cubic-bezier(.2, .7, .2, 1); --spring: cubic-bezier(.16, 1, .3, 1);
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
   }
   * { box-sizing: border-box; }
@@ -39,31 +41,39 @@
   a { color: inherit; }
   a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 10px; }
 
-  /* Navigation: a black strip with rounded lower corners */
-  .nav {
-    position: sticky; top: 0; z-index: 10;
-    max-width: 1240px; margin: 0 auto; height: 54px; padding: 0 12px 0 20px;
+  /* Navigation: no bar. At the top it sits in the page column; once the page scrolls,
+     the logo moves to the left edge and Download to the right, and content scrolls between. */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; pointer-events: none; }
+  .nav-in {
+    max-width: 1160px; margin: 0 auto; padding: 22px 24px;
     display: flex; align-items: center; justify-content: space-between;
-    background: var(--black); color: var(--white); border-radius: 0 0 20px 20px;
+    color: var(--white);
+    transition: max-width .7s var(--spring), padding .7s var(--spring), color .35s ease;
   }
+  .nav-in > * { pointer-events: auto; }
+  .nav.at-edges .nav-in { max-width: 100vw; padding: 14px 20px; }
+  .nav.on-light .nav-in { color: var(--black); }
   .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 650; font-size: 16px; letter-spacing: -0.02em; }
-  .brand img { width: 26px; height: 26px; border-radius: 6px; }
-  .nav nav { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; }
-  .nav nav a { text-decoration: none; color: rgba(255,255,255,0.72); }
-  .nav nav a:hover { color: var(--white); }
-  .nav .nav-cta { color: var(--black); background: var(--white); padding: 8px 16px; border-radius: 10px; font-weight: 600; }
-  .nav .nav-cta:hover { color: var(--black); background: #e9e9e9; }
+  .brand img { width: 26px; height: 26px; border-radius: 7px; box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.12); }
+  .nav nav { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 500; }
+  .nav nav a { text-decoration: none; color: inherit; opacity: 0.8; transition: opacity .3s ease, transform .5s var(--spring); }
+  .nav nav a:hover { opacity: 1; }
+  .nav.at-edges nav a.link { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+  .nav .nav-cta { opacity: 1; height: 38px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 12px;
+    font-weight: 600; color: var(--black); background: var(--white); transition: background-color .35s ease, color .35s ease; }
+  .nav.on-light .nav-cta { color: var(--white); background: var(--black); }
 
   /* Hero: a sky that fades to the page */
   .hero {
-    margin-top: -54px; padding: 150px 24px 0; text-align: center; color: var(--white);
+    padding: 128px 24px 0; text-align: center; color: var(--white); overflow: hidden;
     background: linear-gradient(180deg, #2316b8 0%, #0d4fef 13%, #0a84ff 28%, #43a9ff 46%, #9fd6ff 64%, #def2ff 80%, #ffffff 92%);
   }
   .kicker { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
   .hero h1 {
     margin: 14px auto 0; font-size: clamp(52px, 8vw, 88px); line-height: 0.98; letter-spacing: -0.05em; font-weight: 700;
   }
-  .hero h1 span { display: block; font-family: var(--serif); font-weight: 400; letter-spacing: -0.03em; }
+  .hero h1 span { display: block; }
+  .hero h1 .l2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.03em; }
   .hero .sub { margin: 26px auto 0; max-width: 33em; font-size: 19px; line-height: 1.5; color: rgba(255,255,255,0.86); }
   .actions { margin-top: 36px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
   .button {
@@ -87,7 +97,7 @@
   .copy { flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 11px; cursor: pointer;
     background: var(--white); color: var(--black); font: 600 13px var(--sans); }
   .note { margin: 14px 0 0; font-size: 13px; color: rgba(255,255,255,0.8); }
-  .shot { max-width: 1160px; margin: 64px auto 0; }
+  .shot { max-width: 1160px; margin: 52px auto 0; transform-origin: 50% 100%; will-change: transform; }
   .shot img { border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 30px 80px rgba(10, 40, 120, 0.28); }
 
   /* Sections */
@@ -152,23 +162,51 @@
   details p { margin: 12px 0 0; color: var(--gray); font-size: 16px; }
   details code { font: 14px var(--mono); color: var(--black); }
 
-  /* Footer: black, rounded top, giant wordmark */
-  footer {
-    margin: 160px auto 0; max-width: 1240px; background: var(--black); color: var(--white);
-    border-radius: 32px 32px 0 0; padding: 64px 48px 0; overflow: hidden;
-  }
+  /* Footer: full width, light, the usual columns */
+  footer { margin-top: 160px; background: var(--panel); border-top: 1px solid var(--line); font-size: 13px; color: #6e6e73; }
+  .foot-in { max-width: 1160px; margin: 0 auto; padding: 56px 24px 28px; }
   .foot { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
-  .tagline { margin: 22px 0 0; font-size: 30px; line-height: 1.1; letter-spacing: -0.05em; font-weight: 700; }
-  .tagline span { display: block; font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; }
-  .foot p.small { margin: 16px 0 0; color: #9aa0aa; font-size: 14px; max-width: 26em; }
-  .foot .button { margin-top: 22px; height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; }
-  .foot h5 { margin: 0 0 14px; font-size: 14px; font-weight: 600; color: #9aa0aa; }
-  .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; font-size: 14px; }
-  .foot ul a { text-decoration: none; color: var(--white); }
-  .foot ul a:hover { color: #9aa0aa; }
-  .legal { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: #6b717c; font-size: 13px; }
-  .legal a { color: #9aa0aa; }
-  .wordmark { margin: 18px 0 -0.24em; font-size: clamp(120px, 26vw, 330px); line-height: 1; font-weight: 700; letter-spacing: -0.06em; color: #141414; text-align: center; user-select: none; }
+  .foot .brand { color: var(--black); }
+  .foot p.small { margin: 14px 0 0; max-width: 24em; line-height: 1.5; }
+  .foot h5 { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--black); }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .foot ul a { text-decoration: none; color: #6e6e73; }
+  .foot ul a:hover { color: var(--black); }
+  .legal { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .legal a { color: inherit; }
+
+  /* Motion. Everything here is off for people who ask for reduced motion. */
+  :root { --ease: cubic-bezier(.2, .7, .2, 1); --spring: cubic-bezier(.16, 1, .3, 1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes launch { from { opacity: 0; transform: scale(1.1); filter: blur(18px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes drop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+  @keyframes keypress {
+    0%, 100% { transform: none; box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 2px 0 #dcdcdc, 0 6px 16px rgba(0,0,0,0.08); }
+    45% { transform: translateY(2px); box-shadow: 0 0 0 rgba(0,0,0,0.06), 0 0 0 #dcdcdc, 0 2px 6px rgba(0,0,0,0.08); background: #f2f2f2; }
+  }
+  @keyframes pinch { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.7); } }
+  html.motion .nav-in { animation: drop .8s var(--ease) both; }
+  html.motion .hero .kicker { animation: rise .9s var(--ease) .05s both; }
+  html.motion .hero .l1 { animation: rise 1s var(--ease) .12s both; }
+  html.motion .hero .l2 { animation: rise 1s var(--ease) .24s both; }
+  html.motion .hero .sub { animation: rise 1s var(--ease) .36s both; }
+  html.motion .hero .actions { animation: rise 1s var(--ease) .46s both; }
+  html.motion .hero .terminal { animation: rise 1s var(--ease) .54s both; }
+  html.motion .hero .note { animation: rise 1s var(--ease) .6s both; }
+  html.motion .shot img { animation: launch 1.4s var(--spring) .5s both; }
+  html.motion .reveal {
+    opacity: 0; transform: translateY(30px) scale(.985);
+    transition: opacity .9s var(--ease), transform 1s var(--spring);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  html.motion .reveal.in { opacity: 1; transform: none; }
+  html.motion .card.reveal > img, html.motion .card.reveal picture img { transform: scale(1.05); transition: transform 1.6s var(--spring) .1s; }
+  html.motion .card.reveal.in > img, html.motion .card.reveal.in picture img { transform: none; }
+  html.motion .tiles li.in kbd { animation: keypress .34s ease-in-out calc(.55s + var(--k, 0) * .16s) both; }
+  html.motion .tiles li.in .pinch svg { animation: pinch 1.4s ease-in-out .6s 2; }
+  .copy { transition: background-color .2s, color .2s, transform .15s; }
+  .copy:active { transform: scale(.96); }
+  .copy.done { background: #1fc16b; color: var(--white); }
 
   @media (max-width: 900px) {
     .nav nav a.hide-s { display: none; }
@@ -177,7 +215,6 @@
     .section { padding-top: 110px; }
     .feature { padding-top: 110px; }
     .card { padding: 20px; border-radius: 24px; }
-    footer { padding: 48px 24px 0; }
   }
   @media (max-width: 600px) {
     .split, .reasons, .tiles, .pair { grid-template-columns: 1fr; }
@@ -190,20 +227,22 @@
 <body>
 
 <header class="nav">
-  <a class="brand" href="./"><img src="images/icon.png" alt="">Orbit</a>
-  <nav aria-label="Main">
-    <a class="hide-s" href="#features">Features</a>
-    <a class="hide-s" href="#faq">FAQ</a>
-    <a href="https://github.com/aveekpatra/Orbit">GitHub</a>
-    <a class="nav-cta" href="#download">Download</a>
-  </nav>
+  <div class="nav-in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Orbit</a>
+    <nav aria-label="Main">
+      <a class="link hide-s" href="#features">Features</a>
+      <a class="link hide-s" href="#faq">FAQ</a>
+      <a class="link" href="https://github.com/aveekpatra/Orbit">GitHub</a>
+      <a class="nav-cta" href="#download">Download</a>
+    </nav>
+  </div>
 </header>
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <p class="kicker">Launchpad for macOS 26</p>
-    <h1 id="hero-title">Launchpad is back.<span>Only better.</span></h1>
-    <p class="sub">A native, full-screen grid of your apps with pages, folders and search. It opens from the F4 key, a pinch, the Dock and Spotlight, like it never left. Free and open source.</p>
+    <h1 id="hero-title"><span class="l1">Launchpad is back.</span><span class="l2">I missed it too.</span></h1>
+    <p class="sub">macOS 26 replaced Launchpad with a list inside Spotlight. Orbit brings back the grid, with your apps in pages and folders where you put them. The F4 key and the pinch open it again. It's free, and the code is on GitHub.</p>
     <div class="actions" id="download">
       <a class="button dark" href="https://github.com/aveekpatra/Orbit/releases/latest/download/Orbit-macos.zip">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
@@ -218,15 +257,15 @@
       <code id="cmd">curl -fsSL https://raw.githubusercontent.com/aveekpatra/Orbit/main/install.sh | sh</code>
       <button class="copy" type="button" data-copy="cmd">Copy</button>
     </div>
-    <p class="note">Or paste this into Terminal. macOS 26 or later, Apple silicon and Intel.</p>
+    <p class="note">Or paste this into Terminal. Needs macOS 26 or later, on Apple silicon or Intel.</p>
     <div class="shot">
       <img src="images/hero.jpg" width="1800" height="1163" alt="Orbit open over the desktop: a full-screen grid of apps with a search field at the top and page dots at the bottom.">
     </div>
   </section>
 
   <section class="section" aria-labelledby="all-title">
-    <h2 id="all-title">Every app, one swipe away</h2>
-    <p class="lead">Pages and folders you arrange yourself, search that finds anything in two keystrokes, and motion that feels like it shipped with your Mac.</p>
+    <h2 id="all-title">Everything Launchpad did</h2>
+    <p class="lead">Pages, folders, drag to rearrange, type to search. Plus a few things Launchpad never had, like keeping the grid sorted by the apps you open most.</p>
     <ul class="chips">
       <li>Pages</li><li>Folders</li><li>Search</li><li>Drag and drop</li><li>F4 key</li><li>Trackpad pinch</li>
       <li>Hot corners</li><li>Replaces Spotlight's Apps</li><li>Liquid Glass</li><li>Keep sorted</li><li>Hide and rename apps</li>
@@ -235,8 +274,8 @@
   </section>
 
   <section class="section feature" id="features" aria-labelledby="motion-title">
-    <h3 id="motion-title">It moves like macOS</h3>
-    <p class="lead">Pages follow your fingers one to one and settle on a spring at your display's full refresh rate. Grab a page mid-turn and it stops under your fingers.</p>
+    <h3 id="motion-title">Swipe, and it follows your fingers</h3>
+    <p class="lead">Pages track the trackpad one to one and settle on a spring, at up to 120 frames a second on ProMotion screens. Put your fingers down halfway through a turn and the page stops right there.</p>
     <div class="card">
       <picture>
         <source srcset="images/hero.jpg" media="(prefers-reduced-motion: reduce)">
@@ -246,49 +285,49 @@
   </section>
 
   <section class="section feature" aria-labelledby="folders-title">
-    <h3 id="folders-title">Folders, the way you remember them</h3>
-    <p class="lead">Hold one app over another to make a folder. It opens in place over a blurred grid, holds as many pages as you need, and takes a new name with one click.</p>
+    <h3 id="folders-title">Folders work like they used to</h3>
+    <p class="lead">Drop one app on another to make a folder. It opens over a blurred grid and holds as many pages as you need. Click the title to rename it.</p>
     <div class="card"><img src="images/folder.jpg" width="1800" height="1163" loading="lazy" alt="The Utilities folder open over a blurred grid, showing fifteen apps."></div>
   </section>
 
   <section class="section feature" aria-labelledby="search-title">
-    <h3 id="search-title">Find any app in two keystrokes</h3>
-    <p class="lead">Start typing the moment Orbit opens. It matches the start of words, initials and loose spellings, and Return opens the first result.</p>
+    <h3 id="search-title">Just start typing</h3>
+    <p class="lead">No need to click the search field. Type "ca" and Calendar is already selected. Initials work too, so "fm" finds Find My. Press Return to open it.</p>
     <div class="card"><img src="images/search.jpg" width="1800" height="1163" loading="lazy" alt="Searching for ca shows Calendar, Calculator, Image Capture and more, with Calendar selected."></div>
   </section>
 
   <section class="section feature" aria-labelledby="fit-title">
-    <h3 id="fit-title">Fits the way you work</h3>
+    <h3 id="fit-title">Two ways to use it</h3>
     <div class="split">
       <div class="card">
         <h4>Full screen or a window</h4>
-        <p>Take the whole screen like Launchpad did, or open Orbit as a glass window over whatever you are doing.</p>
+        <p>Use the whole screen like Launchpad did, or open Orbit as a smaller glass window and keep your work in view around it.</p>
         <img src="images/window.jpg" width="1800" height="1127" loading="lazy" alt="Orbit as a glass window in the middle of the desktop.">
       </div>
       <div class="card">
         <h4>One menu for everything else</h4>
-        <p>Keep the grid sorted by name, most used or last opened, or arrange it once. Sorting, view and settings live in one menu, so the grid stays clean.</p>
+        <p>Sorting, layout and settings sit behind the button in the search field. Sort by name, by most used or by last opened, or arrange everything yourself.</p>
         <img src="images/menu.jpg" width="1050" height="533" loading="lazy" alt="The three-dot menu: Keep Sorted By, Arrange By, View, Edit Apps, Orbit Settings, Check for Updates and Quit Orbit.">
       </div>
     </div>
   </section>
 
   <section class="section feature" aria-labelledby="open-title">
-    <h3 id="open-title">Opens from everywhere Launchpad did</h3>
-    <p class="lead">Orbit takes over every way macOS used to open Launchpad, so you never end up with two launchers.</p>
+    <h3 id="open-title">Same keys, same gestures</h3>
+    <p class="lead">Orbit catches every way macOS opens its Apps view, so you don't end up with two launchers fighting over the screen.</p>
     <ul class="tiles">
-      <li><div><kbd>F4</kbd></div><strong>The Launchpad key</strong><span class="t">The key on your keyboard opens Orbit again.</span></li>
-      <li><div><kbd>&#8963;</kbd><kbd>&#8997;</kbd><kbd>Space</kbd></div><strong>Your own shortcut</strong><span class="t">Control-Option-Space to start. Record any shortcut you like.</span></li>
-      <li><div class="glyph" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5 12 6.5 15 3.5M9 20.5 12 17.5 15 20.5M3.5 9 6.5 12 3.5 15M20.5 9 17.5 12 20.5 15"/></svg></div><strong>A pinch</strong><span class="t">Three, four or five fingers. Orbit follows the pinch as you make it.</span></li>
-      <li><div class="glyph" aria-hidden="true"><img src="images/icon.png" width="40" height="40" alt=""></div><strong>The Dock</strong><span class="t">Orbit takes the place of Apps. Its menu lists your recent apps.</span></li>
+      <li><div><kbd>F4</kbd></div><strong>The Launchpad key</strong><span class="t">F4 does what it says on the key again.</span></li>
+      <li><div><kbd style="--k:0">&#8963;</kbd><kbd style="--k:1">&#8997;</kbd><kbd style="--k:2">Space</kbd></div><strong>Your own shortcut</strong><span class="t">Control-Option-Space out of the box. Change it to whatever you like.</span></li>
+      <li><div class="glyph pinch" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5 12 6.5 15 3.5M9 20.5 12 17.5 15 20.5M3.5 9 6.5 12 3.5 15M20.5 9 17.5 12 20.5 15"/></svg></div><strong>A pinch</strong><span class="t">Three, four or five fingers. Orbit opens as you pinch, not after.</span></li>
+      <li><div class="glyph" aria-hidden="true"><img src="images/icon.png" width="40" height="40" alt=""></div><strong>The Dock</strong><span class="t">Orbit takes the spot Apps had. Right-click it for your recent apps.</span></li>
       <li><div class="glyph" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div><strong>Spotlight's Apps view</strong><span class="t">Open Apps from Spotlight and Orbit appears instead.</span></li>
-      <li><div class="glyph" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6"/><rect x="9" y="9" width="11" height="11" rx="2.5"/></svg></div><strong>A hot corner</strong><span class="t">Push the pointer into a corner, optionally while holding a key.</span></li>
+      <li><div class="glyph" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10V4h6"/><rect x="9" y="9" width="11" height="11" rx="2.5"/></svg></div><strong>A hot corner</strong><span class="t">Push the pointer into a corner. You can require a key so it doesn't fire by accident.</span></li>
     </ul>
   </section>
 
   <section class="section feature" aria-labelledby="settings-title">
-    <h3 id="settings-title">Settings that feel at home</h3>
-    <p class="lead">Grid size, icon size, blur, which screen it opens on, hidden and renamed apps, layout backups. Everything where you would look for it.</p>
+    <h3 id="settings-title">Settings</h3>
+    <p class="lead">Columns and rows, icon size, blur, which screen it opens on, hidden and renamed apps, and a backup of your layout.</p>
     <div class="card">
       <div class="pair">
         <img src="images/settings-general.png" loading="lazy" alt="Orbit Settings, General tab.">
@@ -298,28 +337,28 @@
   </section>
 
   <section class="section" aria-labelledby="why-title">
-    <h2 id="why-title">Built like Apple would have built it</h2>
-    <p class="lead">Other Launchpad replacements exist. Orbit sweats the details you notice in the first ten seconds.</p>
+    <h2 id="why-title">Why another Launchpad?</h2>
+    <p class="lead">I tried the open-source ones first. They were buggy, and none of them felt smooth. So I wrote my own and fussed over the small stuff.</p>
     <div class="reasons">
-      <div><h4>Native, not a web page</h4><p>Swift, AppKit and SwiftUI. No Electron. The grid is ready before you ask, so it opens instantly.</p></div>
-      <div><h4>Drag and drop that waits</h4><p>Icons make room only after your pointer passes their center, so they never run away from you.</p></div>
-      <div><h4>Clicks never close it</h4><p>Only Escape, your shortcut or opening an app does. Rearrange without the grid vanishing.</p></div>
-      <div><h4>Liquid Glass</h4><p>The search field and folders use the system's own glass, over your blurred wallpaper.</p></div>
-      <div><h4>Keeps itself current</h4><p>Signed updates, checked before they install, with the old version put back if a new one fails.</p></div>
-      <div><h4>Nothing leaves your Mac</h4><p>No account, no analytics. The only request it makes is a check for updates, and you can turn it off.</p></div>
+      <div><h4>Native</h4><p>Written in Swift with AppKit and SwiftUI. The grid is kept ready in the background, so it appears the moment you press the key.</p></div>
+      <div><h4>Icons that wait for you</h4><p>When you drag, icons only move aside once your pointer passes their center. They don't run off while you're aiming.</p></div>
+      <div><h4>Clicks don't close it</h4><p>Escape, your shortcut or opening an app closes Orbit. Clicking around, dragging and renaming don't.</p></div>
+      <div><h4>Liquid Glass</h4><p>The search field and folders use the same glass as the rest of macOS 26, over your blurred wallpaper.</p></div>
+      <div><h4>Updates itself</h4><p>Every update is signed and checked before it installs. If a new version won't start, the old one comes back.</p></div>
+      <div><h4>No accounts, no tracking</h4><p>The only thing Orbit sends over the network is the update check, and you can turn that off.</p></div>
     </div>
   </section>
 
   <section class="section" aria-labelledby="price-title">
-    <h2 id="price-title">One price. Free.</h2>
-    <p class="lead">No trial, no Pro tier, no account. Orbit is open source under the GPL-3.0 license, and it stays that way.</p>
+    <h2 id="price-title">It's free</h2>
+    <p class="lead">No trial, no Pro tier, no account. The code is GPL-3.0, so nobody can close it up later. Me included.</p>
     <div class="price">
       <div class="amount">$0</div>
-      <div class="label">Free, forever</div>
+      <div class="label">That's the whole price.</div>
       <ul>
-        <li>Every feature, unlocked</li>
-        <li>Every update, installed for you</li>
-        <li>The full source code on GitHub</li>
+        <li>Every feature</li>
+        <li>Every update</li>
+        <li>The source code, on GitHub</li>
       </ul>
       <a class="button dark" href="https://github.com/aveekpatra/Orbit/releases/latest/download/Orbit-macos.zip">Download for macOS</a>
       <p class="fine">macOS 26 or later. Apple silicon and Intel. 2.6 MB.</p>
@@ -327,7 +366,7 @@
   </section>
 
   <section class="section" id="faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">Frequently asked questions</h2>
+    <h2 id="faq-title">Questions</h2>
     <div class="faq">
       <details>
         <summary>macOS says it can't check Orbit for malicious software. What do I do?</summary>
@@ -343,7 +382,7 @@
       </details>
       <details>
         <summary>How do updates work?</summary>
-        <p>Orbit checks GitHub when it starts and every six hours. When a new version is out, a dot appears on the menu button; one click installs it and restarts Orbit with your layout untouched.</p>
+        <p>Orbit checks GitHub when it starts and every six hours. When there's a new version, a dot shows up on the menu button. Click Update and Orbit restarts as the new version. Your layout stays as it was.</p>
       </details>
       <details>
         <summary>How do I uninstall it?</summary>
@@ -354,55 +393,96 @@
 </main>
 
 <footer>
-  <div class="foot">
-    <div>
-      <a class="brand" href="./"><img src="images/icon.png" alt="">Orbit</a>
-      <p class="tagline">Launchpad is back.<span>Only better.</span></p>
-      <p class="small">A native grid of your apps with pages, folders and search, for macOS 26 and later.</p>
-      <a class="button light" href="https://github.com/aveekpatra/Orbit/releases/latest/download/Orbit-macos.zip">Download for macOS</a>
+  <div class="foot-in">
+    <div class="foot">
+      <div>
+        <a class="brand" href="./"><img src="images/icon.png" alt="">Orbit</a>
+        <p class="small">A grid of your apps with pages, folders and search, for macOS 26 and later. Free and open source.</p>
+      </div>
+      <div>
+        <h5>Orbit</h5>
+        <ul>
+          <li><a href="https://github.com/aveekpatra/Orbit/releases/latest/download/Orbit-macos.zip">Download</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="https://github.com/aveekpatra/Orbit/releases">Release notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Open source</h5>
+        <ul>
+          <li><a href="https://github.com/aveekpatra/Orbit">Source code</a></li>
+          <li><a href="https://github.com/aveekpatra/Orbit/issues">Report a bug</a></li>
+          <li><a href="https://github.com/aveekpatra/Orbit/blob/main/LICENSE">GPL-3.0 license</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>More from me</h5>
+        <ul>
+          <li><a href="https://lexyos.com">Lexyos</a></li>
+          <li><a href="https://github.com/aveekpatra/speek">Speek</a></li>
+          <li><a href="https://github.com/aveekpatra/blade-cli">Blade</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h5>Orbit</h5>
-      <ul>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="https://github.com/aveekpatra/Orbit/releases">Releases</a></li>
-        <li><a href="https://github.com/aveekpatra/Orbit/issues">Report a bug</a></li>
-      </ul>
-    </div>
-    <div>
-      <h5>Open source</h5>
-      <ul>
-        <li><a href="https://github.com/aveekpatra/Orbit">Source code</a></li>
-        <li><a href="https://github.com/aveekpatra/Orbit/blob/main/LICENSE">GPL-3.0 license</a></li>
-        <li><a href="https://github.com/aveekpatra/Orbit#build-from-source">Build from source</a></li>
-      </ul>
-    </div>
-    <div>
-      <h5>More apps</h5>
-      <ul>
-        <li><a href="https://lexyos.com">Lexyos</a></li>
-        <li><a href="https://github.com/aveekpatra/speek">Speek</a></li>
-        <li><a href="https://github.com/aveekpatra/blade-cli">Blade</a></li>
-      </ul>
+    <div class="legal">
+      <span>Made by <a href="https://www.aveek.site">Aveek Patra</a>.</span>
+      <span>Not affiliated with Apple. Launchpad and Spotlight are trademarks of Apple Inc.</span>
     </div>
   </div>
-  <div class="legal">
-    <span>Made by <a href="https://www.aveek.site">Aveek Patra</a>.</span>
-    <span>Not affiliated with Apple. Launchpad and Spotlight are trademarks of Apple Inc.</span>
-  </div>
-  <div class="wordmark" aria-hidden="true">Orbit</div>
 </footer>
 
 <script>
+  // Copy the install command.
   document.querySelectorAll(".copy").forEach(function (button) {
     button.addEventListener("click", function () {
       navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent).then(function () {
         button.textContent = "Copied";
-        setTimeout(function () { button.textContent = "Copy"; }, 1800);
+        button.classList.add("done");
+        setTimeout(function () { button.textContent = "Copy"; button.classList.remove("done"); }, 1800);
       });
     });
   });
+
+  var nav = document.querySelector(".nav");
+  var shot = document.querySelector(".shot");
+  var hero = document.querySelector(".hero");
+  var motion = document.documentElement.classList.contains("motion");
+
+  // Sections rise in as they scroll into view, a beat apart within each group.
+  if (motion && "IntersectionObserver" in window) {
+    var groups = [".section > h2", ".section > h3", ".section > .lead", ".section > .card", ".chips > li",
+      ".split > .card", ".tiles > li", ".reasons > div", ".price", ".faq > details"];
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    groups.forEach(function (selector) {
+      document.querySelectorAll(selector).forEach(function (el) {
+        var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+        var staggered = /li|div|details|card/.test(selector) && !/^\.section > /.test(selector);
+        el.style.setProperty("--i", staggered ? Math.min(i, 8) : 0);
+        el.classList.add("reveal");
+        seen.observe(el);
+      });
+    });
+  }
+
+  // The nav splits to the screen edges once the page moves, and turns dark past the sky.
+  // The hero shot opens like a laptop lid as it scrolls up.
+  var ticking = false;
+  function update() {
+    ticking = false;
+    nav.classList.toggle("at-edges", window.scrollY > 60);
+    nav.classList.toggle("on-light", hero.getBoundingClientRect().bottom < 70);
+    if (!motion) return;
+    var vh = window.innerHeight;
+    var r = shot.getBoundingClientRect();
+    var p = Math.min(1, Math.max(0, (vh * 0.92 - r.top) / (vh * 0.6)));
+    shot.style.transform = "perspective(2000px) rotateX(" + ((1 - p) * 16).toFixed(2) + "deg) scale(" + (0.93 + 0.07 * p).toFixed(4) + ")";
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 </script>
 </body>
 </html>

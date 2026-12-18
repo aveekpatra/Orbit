@@ -5,8 +5,8 @@
 <h1 align="center">Orbit</h1>
 
 <p align="center">
-  <b>Launchpad, back on macOS 26 and later.</b><br>
-  A native, full-screen grid of your apps with pages, folders and search.<br>
+  <b>Launchpad is back. I missed it too.</b><br>
+  A full-screen grid of your apps with pages, folders and search, for macOS 26 and later.<br>
   Free and open source.<br><br>
   <a href="https://aveekpatra.github.io/Orbit/"><b>aveekpatra.github.io/Orbit</b></a>
 </p>
@@ -15,7 +15,7 @@
   <img src="docs/images/hero.jpg" alt="Orbit open over the desktop: a full-screen grid of apps with a search field at the top and page dots at the bottom.">
 </p>
 
-macOS 26 removed Launchpad. Its replacement is the Apps view inside Spotlight: a list you search, not a place you arrange. Orbit brings the grid back. Your apps sit where you put them, in pages and folders, and Orbit opens from everywhere Launchpad used to: the F4 key, a pinch on the trackpad, the Dock, and the Apps view in Spotlight itself.
+macOS 26 replaced Launchpad with a list inside Spotlight. You can search it, but you can't arrange it. Orbit brings the grid back, with your apps in pages and folders where you put them. The F4 key, the pinch, the Dock icon and Spotlight's Apps view all open Orbit now.
 
 ## Install
 
@@ -27,29 +27,28 @@ curl -fsSL https://raw.githubusercontent.com/aveekpatra/Orbit/main/install.sh | 
 
 The script downloads the latest release, checks it against the release's SHA-256, puts Orbit.app in your Applications folder and opens it. It takes a few seconds. Running it again updates Orbit in place; your layout and settings stay as they are.
 
-Then press **Control-Option-Space**, pinch with four fingers, or click Orbit in the Dock.
+Then press Control-Option-Space, pinch with four fingers, or click Orbit in the Dock.
 
 <p align="center">
   <img src="docs/images/demo.gif" alt="Orbit in motion: turning a page with a swipe, opening and closing the Utilities folder, and searching for pho." width="900">
 </p>
 
-## Why Orbit
+## Why another Launchpad?
 
-There are other Launchpad replacements. Orbit is the one built to feel like part of macOS, down to the details you notice in the first ten seconds.
+I tried the open-source ones first. They were buggy, and none of them felt smooth. So I wrote my own and fussed over the small stuff.
 
-- **Native through and through.** Swift, AppKit and SwiftUI. No Electron, no web view. The whole app is a 2.6 MB universal download, and it opens instantly because the grid is built before you ask for it.
-- **Motion that follows your fingers.** Pages track the trackpad one to one, rubber-band at the ends and settle with a spring at your display's full refresh rate, up to 120 Hz. Every animation can be interrupted: grab a page while it is still moving and it stops under your fingers.
-- **Drag and drop that does not fight you.** Icons make room only after your pointer passes their center, so they never run away from you. Hold an app over another one to make a folder. Drag past the edge of the screen to change pages, or out of a folder to take an app out.
-- **It actually replaces the system.** Spotlight's Apps view, the Apps icon in the Dock, the F4 key and the pinch all open Orbit instead. You do not end up with two launchers.
-- **Liquid Glass.** The search field and folders use the system's glass. The background is your blurred wallpaper or glass over your desktop, at the strength you choose.
-- **Clicks never close it.** Only Escape, the shortcut, the F4 key or opening an app does. You can drag, rename and rearrange without Orbit vanishing under you.
-- **Private.** No account, no analytics, no telemetry. The only network request Orbit makes is to GitHub, to check for updates, and you can turn that off.
+- **Native.** Swift, AppKit and SwiftUI, no Electron. The download is 2.6 MB and runs on Apple silicon and Intel. Orbit keeps the grid ready in the background, so it appears the moment you press the key.
+- **It follows your fingers.** Pages track the trackpad one to one, stretch a little at the ends and settle on a spring, at up to 120 frames a second on ProMotion screens. Put your fingers down halfway through a turn and the page stops right there.
+- **Icons wait for you.** When you drag, icons only move aside once your pointer passes their center. Drop an app on another to make a folder. Drag to the screen edge to change pages.
+- **One launcher, not two.** Spotlight's Apps view, the Apps icon in the Dock, the F4 key and the pinch all open Orbit.
+- **Clicks don't close it.** Escape, your shortcut or opening an app closes Orbit. Clicking around, dragging and renaming don't.
+- **No accounts, no tracking.** The only thing Orbit sends over the network is the update check, and you can turn that off.
 
 ## A closer look
 
 ### Folders
 
-Hold one app over another to make a folder. Folders open in place over a blurred grid, hold as many pages as you need, and take a new name with a click on the title.
+Drop one app on another to make a folder. It opens over a blurred grid and holds as many pages as you need. Click the title to rename it.
 
 <p align="center">
   <img src="docs/images/folder.jpg" alt="The Utilities folder open over a blurred grid, showing fifteen apps and page dots for a second page.">
@@ -57,7 +56,7 @@ Hold one app over another to make a folder. Folders open in place over a blurred
 
 ### Search
 
-Start typing as soon as Orbit opens. Search matches the start of words, initials and loose spellings, and Return opens the first result.
+No need to click the search field. Type "ca" and Calendar is already selected. Initials work too, so "fm" finds Find My. Press Return to open it.
 
 <p align="center">
   <img src="docs/images/search.jpg" alt="Searching for ca shows Calendar, Calculator, Image Capture, Notion Calendar, LocalSend, Podcasts and Raycast, with Calendar selected.">
@@ -65,15 +64,15 @@ Start typing as soon as Orbit opens. Search matches the start of words, initials
 
 ### Full screen or window
 
-Use the whole screen like Launchpad did, or open Orbit as a glass window over whatever you are doing.
+Use the whole screen like Launchpad did, or open Orbit as a smaller glass window and keep your work in view around it.
 
 <p align="center">
   <img src="docs/images/window.jpg" alt="Orbit as a glass window in the middle of the desktop, with the wallpaper visible around it.">
 </p>
 
-### Everything else is one click away
+### One menu for the rest
 
-Sorting, arranging, the view and Settings live in the three-dot menu in the search field, so the grid stays clean.
+Sorting, layout and settings sit behind the three-dot button in the search field. Nothing else sits on the grid.
 
 <p align="center">
   <img src="docs/images/menu.jpg" alt="The three-dot menu open below the search field: Keep Sorted By, Arrange By, View, Edit Apps, Orbit Settings, Check for Updates and Quit Orbit." width="620">
