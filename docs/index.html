@@ -41,7 +41,7 @@
   }
   img { display: block; max-width: 100%; height: auto; }
   a { color: inherit; }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 10px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 999px; }
 
   /* Navigation: no bar. At the top it sits in the page column; once the page scrolls,
      the logo moves to the left edge and Download to the right, and content scrolls between. */
@@ -61,7 +61,7 @@
   .nav nav a { text-decoration: none; color: inherit; opacity: 0.8; transition: opacity .3s ease, transform .5s var(--spring); }
   .nav nav a:hover { opacity: 1; }
   .nav.at-edges nav a.link { opacity: 0; transform: translateY(-6px); pointer-events: none; }
-  .nav .nav-cta { opacity: 1; height: 38px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 12px;
+  .nav .nav-cta { opacity: 1; height: 38px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 999px;
     font-weight: 500; color: var(--black); background: var(--white); transition: background-color .35s ease, color .35s ease; }
   .nav.on-light .nav-cta { color: var(--white); background: var(--black); }
 
@@ -80,7 +80,7 @@
   .actions { margin-top: 36px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
   .button {
     display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 28px;
-    border-radius: 20px; font-size: 16px; font-weight: 500; letter-spacing: 0; text-decoration: none;
+    border-radius: 999px; font-size: 16px; font-weight: 500; letter-spacing: 0; text-decoration: none;
     border: 0; cursor: pointer;
   }
   .button.dark { background: var(--black); color: var(--white); }
@@ -89,18 +89,18 @@
   .button.light:hover { background: #f0f0f0; }
   .terminal {
     margin: 18px auto 0; max-width: 640px; display: flex; align-items: center; gap: 10px;
-    padding: 6px 6px 6px 18px; border-radius: 16px;
+    padding: 6px 6px 6px 24px; border-radius: 999px;
     background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   }
   .terminal code { flex: 1; min-width: 0; text-align: left; font: 13px/1.4 var(--mono); color: var(--white);
     white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
   .terminal code::-webkit-scrollbar { display: none; }
-  .copy { flex: none; height: 34px; padding: 0 14px; border: 0; border-radius: 11px; cursor: pointer;
+  .copy { flex: none; height: 36px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer;
     background: var(--white); color: var(--black); font: 500 13px var(--sans); }
   .note { margin: 14px 0 0; font-size: 13px; color: rgba(255,255,255,0.8); }
   .shot { max-width: 1160px; margin: 52px auto 0; transform-origin: 50% 100%; will-change: transform; }
-  .shot img { border-radius: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 30px 80px rgba(10, 40, 120, 0.28); }
+  .shot img { border-radius: 32px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 30px 80px rgba(10, 40, 120, 0.28); }
 
   /* Sections */
   .section { max-width: 1160px; margin: 0 auto; padding: 150px 24px 0; text-align: center; }
@@ -142,7 +142,7 @@
 
   /* Why Orbit exists */
   .problem { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: left; }
-  .problem > div { background: var(--panel); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; }
+  .problem > div { background: var(--panel); border-radius: 40px; padding: 28px; display: flex; flex-direction: column; }
   .problem .who { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--gray); }
   .problem .who img { border-radius: 5px; }
   .problem h4 { margin: 36px 0 0; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; }
@@ -162,11 +162,11 @@
     will-change: transform;
   }
   .slide {
-    flex: 0 0 min(660px, 84vw, max(340px, calc((100vh - 420px) * 1.6))); background: var(--panel); border-radius: 40px; padding: 14px 14px 30px;
+    flex: 0 0 min(660px, 84vw, max(340px, calc((100vh - 420px) * 1.6))); background: var(--panel); border-radius: 52px; padding: 16px 16px 30px;
     display: flex; flex-direction: column; text-align: left;
   }
   .slide-media {
-    aspect-ratio: 16 / 10.3; border-radius: 28px; overflow: hidden; position: relative;
+    aspect-ratio: 16 / 10.3; border-radius: 38px; overflow: hidden; position: relative;
     background: linear-gradient(180deg, #0d4fef 0%, #43a9ff 60%, #bfe5ff 100%);
   }
   .slide-media > img, .slide-media picture, .slide-media picture img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
@@ -177,8 +177,8 @@
   .slide p { margin: 6px 20px 0; color: var(--gray); font-size: 16px; line-height: 1.5; max-width: 32em; }
   .keys-art { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
   .keys-art .row { display: flex; gap: 10px; }
-  .keys-art kbd { margin: 0; min-width: 64px; height: 64px; font-size: 22px; font-weight: 500; border-radius: 14px; }
-  .keys-art kbd.big { min-width: 84px; height: 84px; font-size: 26px; border-radius: 18px; }
+  .keys-art kbd { margin: 0; min-width: 64px; height: 64px; font-size: 22px; font-weight: 500; border-radius: 18px; }
+  .keys-art kbd.big { min-width: 84px; height: 84px; font-size: 26px; border-radius: 24px; }
   .keys-art kbd.wide { min-width: 170px; font-size: 18px; }
   .settings-art { height: 100%; display: flex; align-items: center; justify-content: center; gap: 4%; padding: 6% 5%; }
   .settings-art img { height: 100%; width: auto; max-width: 48%; object-fit: contain; }
@@ -197,7 +197,7 @@
 
   /* Price */
   .price {
-    margin: 48px auto 0; max-width: 560px; border-radius: 32px; padding: 44px 40px 40px; text-align: left; color: var(--black);
+    margin: 48px auto 0; max-width: 560px; border-radius: 48px; padding: 48px 44px 44px; text-align: left; color: var(--black);
     background: linear-gradient(180deg, #0a84ff 0%, #6cc1ff 45%, #dff3ff 100%);
   }
   .price .amount { font-size: 80px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: var(--white); }
@@ -211,7 +211,7 @@
 
   /* FAQ */
   .faq { margin: 44px auto 0; max-width: 760px; display: grid; gap: 10px; text-align: left; }
-  details { background: var(--panel); border-radius: 20px; padding: 22px 26px; }
+  details { background: var(--panel); border-radius: 32px; padding: 22px 30px; }
   summary { cursor: pointer; list-style: none; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; display: flex; justify-content: space-between; gap: 16px; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: "+"; color: var(--gray); font-weight: 400; font-size: 22px; line-height: 1; }
@@ -294,8 +294,8 @@
   @media (max-width: 600px) {
     .problem { grid-template-columns: 1fr; }
     .problem h4 { margin-top: 24px; }
-    .slide { flex-basis: 86vw; border-radius: 30px; }
-    .slide-media { border-radius: 20px; }
+    .slide { flex-basis: 86vw; border-radius: 40px; }
+    .slide-media { border-radius: 28px; }
     .slide-meta, .slide h3, .slide p { margin-left: 10px; margin-right: 10px; }
     .split, .reasons, .tiles, .pair { grid-template-columns: 1fr; }
     .hero { padding-top: 120px; }
