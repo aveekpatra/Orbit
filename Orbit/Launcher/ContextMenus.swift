@@ -96,6 +96,13 @@ extension LauncherModel {
 
     func backgroundMenu() -> NSMenu {
         let menu = NSMenu()
+        if let release = Updater.shared.available {
+            menu.addItem(ActionMenuItem("Update to Orbit \(release.version)", symbol: "arrow.down.circle") { [weak self] in
+                self?.controller?.hide()
+                Updater.shared.installNow()
+            })
+            menu.addItem(.separator())
+        }
         menu.addSubmenu("Keep Sorted By") { sub in
             for mode in SortMode.allCases {
                 sub.addItem(ActionMenuItem(mode.title, state: prefs.sortMode == mode ? .on : .off) { [weak self] in
@@ -144,6 +151,12 @@ extension LauncherModel {
         })
         menu.addItem(.separator())
         menu.addItem(ActionMenuItem("Orbit Settings" + ellipsis, key: ",") { [weak self] in self?.controller?.openSettings() })
+        if Updater.shared.available == nil {
+            menu.addItem(ActionMenuItem("Check for Updates" + ellipsis) { [weak self] in
+                self?.controller?.hide()
+                Updater.shared.checkNow()
+            })
+        }
         menu.addItem(ActionMenuItem("Quit Orbit") { NSApp.terminate(nil) })
         return menu
     }

@@ -76,7 +76,10 @@ final class AppCatalog {
 
     private func apply(_ found: [AppInfo]) {
         var map: [String: AppInfo] = [:]
-        for app in found { map[app.id] = app }
+        // Orbit takes the place of Apple's Apps view, so that one stays out of the grid.
+        for app in found where app.bundleID != "com.apple.apps.launcher" && (!DebugHooks.demo || DebugHooks.inDemo(app)) {
+            map[app.id] = app
+        }
         let changed = map != apps
         apps = map
         isLoaded = true

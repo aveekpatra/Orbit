@@ -43,6 +43,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         applyTriggers()
         applyAppPresence()
+        Updater.shared.start()
 
         NotificationCenter.default.addObserver(forName: .orbitPreferencesChanged, object: nil, queue: .main) { [weak self] note in
             let area = (note.userInfo?["area"] as? String).flatMap(PreferenceArea.init(rawValue:))
@@ -205,6 +206,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
         let menu = NSMenu()
+        if let release = Updater.shared.available {
+            menu.addItem(ActionMenuItem("Update to Orbit \(release.version)") { Updater.shared.installNow() })
+            menu.addItem(.separator())
+        }
         let recent = store.lastLaunched.sorted { $0.value > $1.value }.prefix(8).compactMap { catalog.apps[$0.key] }
         for app in recent {
             menu.addItem(appItem(app))
@@ -233,6 +238,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
         appMenu.addItem(withTitle: "About Orbit", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(ActionMenuItem("Check for Updates\u{2026}") { Updater.shared.checkNow() })
         appMenu.addItem(.separator())
         appMenu.addItem(ActionMenuItem("Settings\u{2026}", key: ",") { [weak self] in self?.openSettings() })
         appMenu.addItem(.separator())

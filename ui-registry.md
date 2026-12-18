@@ -52,3 +52,4 @@ Last updated: 2026-12-18
 | Light | White body, `command` SF Symbol in near-black |
 | Dark | Graphite (0.13) body, white symbol |
 | Build | `scripts/install.sh` compiles the `.icon` with `actool` into the app (the project generator doesn't handle `.icon` files) |
+- Update badge: 6pt accent Circle offset (8,-6) over the search field ellipsis when Updater.shared.available != nil; matching "Update to Orbit x" item at the top of the three-dot menu.

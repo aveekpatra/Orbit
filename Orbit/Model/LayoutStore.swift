@@ -52,7 +52,7 @@ final class LayoutStore {
 
     init() {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Orbit", isDirectory: true)
+            .appendingPathComponent(DebugHooks.demo ? "Orbit-Demo" : "Orbit", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         fileURL = dir.appendingPathComponent("layout.json")
         load()

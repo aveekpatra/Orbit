@@ -376,6 +376,12 @@ private struct SearchField: View {
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(.white.opacity(0.62))
                 .frame(width: 22, height: size.height)
+                .overlay {
+                    // A new version is waiting in this menu.
+                    if Updater.shared.available != nil {
+                        Circle().fill(Color.accentColor).frame(width: 6, height: 6).offset(x: 8, y: -6)
+                    }
+                }
                 .contentShape(Rectangle())
         }
         .padding(.leading, 13)

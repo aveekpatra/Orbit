@@ -6,6 +6,18 @@ import ApplicationServices
 @MainActor
 enum DebugHooks {
     static let enabled = CommandLine.arguments.contains("--test-hooks")
+    /// For screenshots: Apple's apps and a few well-known ones, in a layout of their own.
+    nonisolated static let demo = CommandLine.arguments.contains("--test-hooks") && CommandLine.arguments.contains("--demo")
+    nonisolated static let demoApps: Set<String> = [
+        "Slack", "Spotify", "Discord", "WhatsApp", "Notion Calendar", "Raycast", "Microsoft Word", "Microsoft Excel",
+        "Microsoft PowerPoint", "Microsoft Outlook", "IINA", "Claude", "The Unarchiver", "Zen", "LocalSend",
+        "Screen Studio", "AppCleaner", "Google Docs", "Google Sheets", "Google Slides", "LibreOffice",
+    ]
+
+    nonisolated static func inDemo(_ app: AppInfo) -> Bool {
+        guard app.bundleID != "com.apple.campo" else { return false }  // a second "Siri"
+        return app.isSystem || (app.bundleID?.hasPrefix("com.apple.") ?? false) || demoApps.contains(app.name)
+    }
 
     static func handle(_ url: URL, launcher: LauncherController) {
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []

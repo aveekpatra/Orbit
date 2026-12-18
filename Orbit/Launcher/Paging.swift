@@ -125,7 +125,8 @@ final class Pager {
             target = current.rounded()
         }
         target = target.clamped(0...maxPage)
-        animator.animate(to: target, velocity: v.clamped(-12...12), response: 0.46, damping: 0.9)
+        // Critically damped, and capped: a hard flick must not carry past the next page and back.
+        animator.animate(to: target, velocity: v.clamped(-8...8), response: 0.46, damping: 1)
     }
 
     private func rubber(_ x: CGFloat) -> CGFloat {

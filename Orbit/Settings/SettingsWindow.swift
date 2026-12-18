@@ -10,11 +10,13 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
     init(model: LauncherModel) {
         let tabs = NSTabViewController()
         tabs.tabStyle = .toolbar
-        tabs.canPropagateSelectedChildViewControllerTitle = false
+        // The window title follows the selected tab, as in Apple's settings windows.
+        tabs.canPropagateSelectedChildViewControllerTitle = true
 
         func tab<V: View>(_ title: String, _ symbol: String, _ view: V) -> NSTabViewItem {
             let host = NSHostingController(rootView: view.frame(width: 540))
             host.sizingOptions = [.preferredContentSize]
+            host.title = title
             let item = NSTabViewItem(viewController: host)
             item.label = title
             item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: title)
@@ -51,6 +53,42 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 }
 
 // MARK: - General
+
+private struct UpdatesSection: View {
+    @Bindable private var updater = Updater.shared
+
+    var body: some View {
+        Section("Updates") {
+            Toggle("Check for updates automatically", isOn: $updater.automatic)
+            LabeledContent {
+                if updater.isBusy {
+                    ProgressView().controlSize(.small)
+                } else if updater.available != nil {
+                    Button("Update Now") { updater.installNow() }
+                        .buttonStyle(.borderedProminent)
+                } else {
+                    Button("Check Now") { Task { await updater.check() } }
+                }
+            } label: {
+                Text("Orbit \(updater.currentVersion)")
+                if let status { Text(status) }
+            }
+        }
+    }
+
+    private var status: String? {
+        switch updater.phase {
+        case .checking: return "Checking\u{2026}"
+        case .downloading: return "Downloading Orbit \(updater.available?.version ?? "")\u{2026}"
+        case .installing: return "Installing. Orbit will restart."
+        case .failed(let message): return message
+        case .upToDate: return "Orbit is up to date."
+        case .idle:
+            if let release = updater.available { return "Orbit \(release.version) is available." }
+            return nil
+        }
+    }
+}
 
 private struct GeneralPane: View {
     @Bindable private var prefs = Preferences.shared
@@ -121,6 +159,7 @@ private struct GeneralPane: View {
                     }
                 Toggle("Show in Dock", isOn: $prefs.showInDock)
             }
+            UpdatesSection()
         }
         .formStyle(.grouped)
         .scrollDisabled(true)
