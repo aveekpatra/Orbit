@@ -7,7 +7,8 @@
 <p align="center">
   <b>Launchpad, back on macOS 26 and later.</b><br>
   A native, full-screen grid of your apps with pages, folders and search.<br>
-  Free and open source.
+  Free and open source.<br><br>
+  <a href="https://aveekpatra.github.io/Orbit/"><b>aveekpatra.github.io/Orbit</b></a>
 </p>
 
 <p align="center">
