@@ -137,7 +137,7 @@ Orbit asks for **Accessibility** access for two things only: the F4 key, and clo
 
 Orbit is not sandboxed, because it reads every app folder, moves apps to the Trash and puts itself in the Dock. It sends nothing anywhere.
 
-Orbit is signed with its own certificate, not notarized by Apple. The install script clears the quarantine flag so it opens normally. If you download the zip by hand instead, right-click Orbit.app and choose Open the first time.
+Orbit is signed with its own certificate, not notarized by Apple. The install script clears the quarantine flag so it opens normally. If you download the zip by hand instead, macOS blocks it the first time: open System Settings > Privacy & Security and click Open Anyway next to Orbit.
 
 ## Updates
 
