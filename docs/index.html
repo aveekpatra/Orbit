@@ -524,7 +524,7 @@
         <h5>More from me</h5>
         <ul>
           <li><a href="https://lexyos.com">Lexyos</a></li>
-          <li><a href="https://github.com/aveekpatra/speek">Speek</a></li>
+          <li><a href="https://aveekpatra.github.io/speek/">Speek</a></li>
           <li><a href="https://github.com/aveekpatra/blade-cli">Blade</a></li>
         </ul>
       </div>
@@ -591,7 +591,9 @@
   function measure() {
     pinned = motion && window.matchMedia("(min-width: 761px)").matches;
     step = slides[1].offsetLeft - slides[0].offsetLeft;
-    maxShift = Math.max(0, track.scrollWidth - window.innerWidth);
+    // Stop with the last slide the same distance from the right edge as the first is from the left.
+    var last = slides[slides.length - 1];
+    maxShift = Math.max(0, last.offsetLeft + last.offsetWidth + slides[0].offsetLeft - window.innerWidth);
     tour.style.height = pinned ? (maxShift + window.innerHeight) + "px" : "";
   }
   function setActive(i) {
