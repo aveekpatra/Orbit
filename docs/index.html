@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2316b8">
 <title>Orbit: Launchpad, back on your Mac</title>
 <meta name="description" content="Apple removed Launchpad in macOS Tahoe. Orbit brings it back: a native, full-screen grid of your apps with pages, folders and search. Free and open source.">
 <meta property="og:title" content="Orbit: Launchpad is back">
@@ -30,7 +31,8 @@
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  /* The canvas behind the page is the sky's deep blue, so overscroll at either end shows blue, not white. */
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: #2316b8; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0; background: var(--white); color: var(--black);
